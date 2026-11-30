@@ -1,0 +1,89 @@
+/* Elevated card & subtle depth */
+.app-container {
+  background-color: #181820;
+  border: 1px solid #292935;
+  border-radius: 10px;
+  padding: 2rem 1.5rem;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+/* Smooth focus & button micro-interactions */
+.search-form {
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-form:focus-within {
+  border-color: #c844e8;
+  box-shadow: 0 0 0 3px rgba(200, 68, 232, 0.2);
+}
+
+.search-button {
+  letter-spacing: 0.02em;
+}
+
+.search-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: -2px;
+}
+
+/* Optional 5x5 pixel identicon grid inside .avatar-card */
+.identicon-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: repeat(5, 1fr);
+  width: 100%;
+  height: 100%;
+  gap: 0;
+}
+
+.identicon-cell {
+  background-color: transparent;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.identicon-cell--active {
+  background-color: #c844e8;
+}
+
+.avatar-card:hover .identicon-cell--active {
+  background-color: #d65cf4;
+}
+
+/* Loading & error / empty feedback states */
+.status-message {
+  font-size: 0.9rem;
+  padding: 0.5rem 0.85rem;
+  border-radius: 6px;
+  text-align: center;
+}
+
+.status-message--error {
+  color: #ff9aa2;
+  background-color: rgba(255, 107, 129, 0.12);
+  border: 1px solid rgba(255, 107, 129, 0.3);
+}
+
+.status-message--loading {
+  color: #b8b8c8;
+  animation: pulse-opacity 1.2s ease-in-out infinite;
+}
+
+@keyframes pulse-opacity {
+  0%, 100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
