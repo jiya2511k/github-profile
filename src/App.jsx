@@ -5,6 +5,7 @@ const App = () => {
   const [user, setUser] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [repo,setRepo] = useState([]);
   async function searchUser(e){
     e.preventDefault();
     try{
@@ -14,6 +15,13 @@ const App = () => {
     if(!res.ok) throw new Error("user not found");
     const data = await res.json();
     setUser(data);
+    console.log(data);
+
+    let url2=`https://api.github.com/users/${encodeURIComponent(username)}/repos`;
+    const res2 = await fetch(url2);
+    const data2= await res2.json();
+    setRepo(data2);
+    console.log(data2);
     }
     catch(err){
       setError(err.message);
@@ -40,6 +48,18 @@ const App = () => {
     )
   }
   </div>
+  <div className="repo">
+    {repo.length>0 && (
+      <div className="repo-data">
+        <h2>Repositories</h2>
+          {repo.map((val)=>(
+             <span><a href={val.html_url} target="_blank">{val.name}</a></span>
+          ))}
+      </div>
+    )}
+  </div>
+  {loading && <p>Loading...</p>}
+  {error && <p>{error}</p>}
 </div>
   </>)
 }
